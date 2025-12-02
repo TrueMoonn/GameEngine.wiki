@@ -114,7 +114,8 @@ class _Plugin_name_ : public te::APlugin {
     explicit _Plugin_name_(ECS::Registry& reg);  // overwrite of the constructor of APlugin
 };
 
-// function that return a std::unique_ptr of our class. THE NAME IS IMPORTANT AS IT IS USED BY THE PluginManager
+// function that return a std::unique_ptr of our class.
+// THE NAME IS IMPORTANT AS IT IS USED BY THE PluginManager
 extern "C" {
     std::unique_ptr<_Plugin_name_> get_pfactory(ECS::Registry& reg) {
         return std::make_unique<_Plugin_name_>(reg);
@@ -123,6 +124,7 @@ extern "C" {
 
 ```
 **Source** *factory.cpp*
+Now we create the source file to create our constructor with the necessary to create components or systems
 ```c++
 _Plugin_name_::_Plugin_name_(ECS::Registry& reg) : te::APlugin(reg) {
     ...
