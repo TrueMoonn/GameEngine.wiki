@@ -48,10 +48,11 @@ For this we need to create this base files:
 │   └── <Plugin_name>.hpp
 └── src
     ├── components
-		│   ├── <component_01>.cpp
+    │   ├── <component_01>.cpp
     │   └── ...
     ├── factory.cpp
     └── systems
         ├── <system_01>.cpp
         └── ...
 ```
+*This diagram is an example and is not mandatory. If you want you can implement your own architecture as soon as you use our APlugin class.*
