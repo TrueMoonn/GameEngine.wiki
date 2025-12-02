@@ -87,5 +87,6 @@ target_link_libraries(${PROJECT_NAME}
         TrueEngine  // link the engine librairy
 )
 ```
+*Same as the architecture, this way of coding is not mandatory but this is a simple example of what is needed.*
 It is necessary to link our library (TrueEngine) when you compile your programme since you we use te::APlugin.
 
