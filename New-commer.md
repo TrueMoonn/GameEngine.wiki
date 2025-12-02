@@ -59,7 +59,7 @@ For this we need to create this base files:
 
 ### CMakeLists.txt
 Here is the template we use when we compile our dynamic library.
-```bash
+```cmake
 project(<plugin_name>)
 
 #/ Library \#
