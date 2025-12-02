@@ -177,5 +177,43 @@ _Plugin_name_::_Plugin_name_(ECS::Registry& reg) : te::APlugin(reg) {
     };
     ...
 ```
+## Use Plugin
 
+To use plugin you need to load the dynamic lib you just created. So you need to compile your library of course first and put the `plugin.so` file in the `plugins/` folder at the root of your project.
 
+Your project should look like that:
+```text
+.
+├── CMakeLists.txt
+├── include
+│   └── ...
+├── plugins
+│   ├── plugin.so  // your plugin you just added to the folder
+│   └── ...
+└── src
+    ├── main.cpp
+    └── ...
+```
+Then in the main, to use the plugin you will need to use the `te::PluginManager` and the `ECS::Registry`
+```c++
+#include <plugin/PluginManager.hpp>
+
+int main(void)
+{
+    ...
+
+    // create base setup for the game to run
+    ECS::Registry reg;
+    te::PluginManager::loadPlugins(reg);
+
+    // create a system into the ECS registry
+    te::PluginManager::loadSystem("_system_01_name_");
+
+    // create a component for the entity 14
+    ECS::Entity entity = 14;
+    toml::table parameters = toml::parse_file("path/to/component/parameters")
+    te::PluginManager::loadComponent("_component_01_name", entity, parameters);
+
+    ...
+}
+```
