@@ -118,10 +118,24 @@ extern "C" {
 **Source** *factory.cpp*
 ```c++
 _Plugin_name_::_Plugin_name_(ECS::Registry& reg) : te::APlugin(reg) {
+    ...
+    // Add lambda to create system or composant
+    ...
+}
+```
+To register a component you can simply add a new node to the std::unordered_map of the APlugin like this.
+```c++
+    ...
     reg.registerComponent<_Composant_01_>();
     _components[_composant_01_name_] = [](ECS::Registry& reg, const ECS::Entity& e,
         const toml::table& params) {};
-    _systems[_system_01_name_] = [](ECS::Registry& reg) {};
-}
+    ...
 ```
+And for the system this is the same but simpler.
+```c++
+    ...
+    _systems[_system_01_name_] = [](ECS::Registry& reg) {};
+    ...
+```
+
 
