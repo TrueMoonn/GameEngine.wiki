@@ -56,3 +56,36 @@ For this we need to create this base files:
         └── ...
 ```
 *This diagram is an example and is not mandatory. If you want you can implement your own architecture as soon as you use our APlugin class.*
+
+### CMakeLists.txt
+Here is the template we use when we compile our dynamic library.
+```bash
+project(<plugin_name>)
+
+#/ Library \#
+add_library(${PROJECT_NAME} SHARED
+    ${PROJECT_SOURCE_DIR}/src/factory.cpp
+
+    #COMPONENTS
+    ${PROJECT_SOURCE_DIR}/src/components/sprite.cpp
+
+    #SYSTEMS
+    ${PROJECT_SOURCE_DIR}/src/systems/display.cpp
+    ${PROJECT_SOURCE_DIR}/src/systems/draw.cpp
+    ${PROJECT_SOURCE_DIR}/src/systems/view_player.cpp
+)
+add_library(plugins::<plugin_name> ALIAS ${PROJECT_NAME})
+
+target_include_directories(${PROJECT_NAME}
+    PUBLIC
+        ${PROJECT_SOURCE_DIR}/include
+        ${TE_HDR_DIR}
+)
+
+target_link_libraries(${PROJECT_NAME}
+    PUBLIC
+        TrueEngine
+)
+```
+It is necessary to link our library (TrueEngine) when you compile your programme since you we use te::APlugin.
+
