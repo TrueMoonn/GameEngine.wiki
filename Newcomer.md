@@ -47,7 +47,7 @@ For this we need to create this base files:
 │   │   └── systems
 │   │       ├── <system_01>.hpp
 │   │       └── ...
-│   └── <Plugin_name>.hpp
+│   └── <Plugin_name>.hpp  // This file will be used to regroup every header files in one (not mandatory)
 └── src
     ├── components
     │   ├── <component_01>.cpp
@@ -58,6 +58,20 @@ For this we need to create this base files:
         └── ...
 ```
 *This diagram is an example and is not mandatory. If you want you can implement your own architecture as soon as you use our APlugin class.*
+
+### Create Component
+
+A component is simply a data container, you can see it as a Class, a Struct or any type of data storer you want (even just an integer).
+
+This component need to be written in a header file directly in your plugin folder *see above <component_01>.hpp*.
+
+Then, if needed, create a cpp file for raw code. *see above <component_01>.cpp* 
+
+### Create System
+
+A system is a function that will interact with component to create life in your game.
+
+The prototype is as follow `void (*)(ECS::Registry&)` as ECS::Registry is our implementation of the ECS Registry and is necessary to interact with components
 
 ### CMakeLists.txt
 Here is the template we use when we compile our dynamic library.
