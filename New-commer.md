@@ -67,24 +67,24 @@ add_library(${PROJECT_NAME} SHARED
     ${PROJECT_SOURCE_DIR}/src/factory.cpp
 
     #COMPONENTS
-    ${PROJECT_SOURCE_DIR}/src/components/sprite.cpp
+    ${PROJECT_SOURCE_DIR}/src/components/<component_01>.cpp
+    ...
 
     #SYSTEMS
-    ${PROJECT_SOURCE_DIR}/src/systems/display.cpp
-    ${PROJECT_SOURCE_DIR}/src/systems/draw.cpp
-    ${PROJECT_SOURCE_DIR}/src/systems/view_player.cpp
+    ${PROJECT_SOURCE_DIR}/src/systems/<system_01>.cpp
+    ...
 )
 add_library(plugins::<plugin_name> ALIAS ${PROJECT_NAME})
 
 target_include_directories(${PROJECT_NAME}
     PUBLIC
         ${PROJECT_SOURCE_DIR}/include
-        ${TE_HDR_DIR}
+        ${TE_HDR_DIR}  // path to the header folder of the engine library
 )
 
 target_link_libraries(${PROJECT_NAME}
     PUBLIC
-        TrueEngine
+        TrueEngine  // link the engine librairy
 )
 ```
 It is necessary to link our library (TrueEngine) when you compile your programme since you we use te::APlugin.
