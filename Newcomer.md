@@ -1,3 +1,26 @@
+# Main Example
+
+```c++
+#include <plugin/PluginManager.hpp>
+
+int main(void) {
+    // setup the ECS registry
+    ECS::Registry reg;
+
+    // load plugins for the 'plugins/' folder
+    te::PluginManager::loadPlugins(reg);
+   
+    // load what we need
+    te::PluginManager::loadComponent("component_name", 0);
+    te::PluginManager::loadSystem("system_name");
+
+    // main loop of the game
+    while (1) {
+        reg.runSystems();
+    }
+}
+```
+
 # Plugins
 
 A plugin is a factory of object, either Component or System, that will be used by our engine to create games.
