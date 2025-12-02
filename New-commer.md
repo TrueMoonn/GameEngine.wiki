@@ -18,11 +18,11 @@ class APlugin {
 	public:    
 		explicit APlugin(ECS::Registry& reg);
 		void createComponent(const std::string& name, const ECS::Entity& e, const toml::table& json);
-    void createSystem(const std::string& name);
-    std::vector<std::string> getComponents(void) const;
-    std::vector<std::string> getSystems(void) const;
+                void createSystem(const std::string& name);
+                std::vector<std::string> getComponents(void) const;
+                std::vector<std::string> getSystems(void) const;
 	protected:
-	  std::unordered_map<std::string, cmpt_builder> _components;
+	        std::unordered_map<std::string, cmpt_builder> _components;
 		std::unordered_map<std::string, sys_builder> _systems;
 	private:
 		std::reference_wrapper<ECS::Registry> _reg;};
@@ -124,6 +124,7 @@ extern "C" {
 
 ```
 **Source** *factory.cpp*
+
 Now we create the source file to create our constructor with the necessary to create components or systems
 ```c++
 _Plugin_name_::_Plugin_name_(ECS::Registry& reg) : te::APlugin(reg) {
@@ -136,14 +137,19 @@ To register a component you can simply add a new node to the std::unordered_map 
 ```c++
     ...
     reg.registerComponent<_Composant_01_>();
-    _components[_composant_01_name_] = [](ECS::Registry& reg, const ECS::Entity& e,
-        const toml::table& params) {};
+    _components[_composant_01_name_] = [](ECS::Registry& reg, const ECS::Entity& e, const toml::table& params) {
+        // parse parameter and create our component directly to the ECS registry
+        reg.addComponent(e, _Component_01_(...))
+    };
     ...
 ```
 And for the system this is the same but simpler.
 ```c++
     ...
-    _systems[_system_01_name_] = [](ECS::Registry& reg) {};
+    _systems[_system_01_name_] = [](ECS::Registry& reg) {
+        // add the system (function) to our ECS registry
+        reg.addSystem(&_system_01_);
+    };
     ...
 ```
 
