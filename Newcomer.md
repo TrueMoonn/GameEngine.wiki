@@ -1,6 +1,6 @@
 # Plugins
 
-A plugin is a group of object, either Component or System, that will be used by our engine to create games.
+A plugin is a factory of object, either Component or System, that will be used by our engine to create games.
 
 ## APlugin
 
