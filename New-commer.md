@@ -84,16 +84,20 @@ target_include_directories(${PROJECT_NAME}
 
 target_link_libraries(${PROJECT_NAME}
     PUBLIC
-        TrueEngine  // link the engine librairy
+        TrueEngine  // link the engine library
 )
 ```
 *Same as the architecture, this way of coding is not mandatory but this is a simple example of what is needed.*
 
 It is necessary to link our library (TrueEngine) when you compile your programme since you we use te::APlugin.
 
-The mandatory implementations are as follow:
+### Create our factory
 
-### Inherant class of APlugin *with overwrite constructer*
+To create a usable factory you simply need to
+* Create a class that inherit from te::APlugin
+* Overwrite the constructor to add your lambda functions
+* Create an extern "C" function as entrypoint for our PluginManager
+
 **Header** *factory.hpp*
 ```c++
 #pragma once
