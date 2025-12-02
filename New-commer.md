@@ -98,6 +98,8 @@ To create a usable factory you simply need to
 * Overwrite the constructor to add your lambda functions
 * Create an extern "C" function as entrypoint for our PluginManager
 
+Theses functions will be written as follow
+
 **Header** *factory.hpp*
 ```c++
 #pragma once
@@ -109,9 +111,10 @@ To create a usable factory you simply need to
 
 class _Plugin_name_ : public te::APlugin {
  public:
-    explicit _Plugin_name_(ECS::Registry& reg);
+    explicit _Plugin_name_(ECS::Registry& reg);  // overwrite of the constructor of APlugin
 };
 
+// function that return a std::unique_ptr of our class. THE NAME IS IMPORTANT AS IT IS USED BY THE PluginManager
 extern "C" {
     std::unique_ptr<_Plugin_name_> get_pfactory(ECS::Registry& reg) {
         return std::make_unique<_Plugin_name_>(reg);
