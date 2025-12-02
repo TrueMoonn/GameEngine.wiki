@@ -88,5 +88,35 @@ target_link_libraries(${PROJECT_NAME}
 )
 ```
 *Same as the architecture, this way of coding is not mandatory but this is a simple example of what is needed.*
+
 It is necessary to link our library (TrueEngine) when you compile your programme since you we use te::APlugin.
+
+The mandatory implementations are as follow:
+
+### Inherant class of APlugin *with overwrite constructer*
+**Header**
+```c++
+#pragma once
+    #include <memory>
+
+    #include <ECS/Registry.hpp>
+    #include "plugin/APlugin.hpp"
+
+
+class _Plugin_name_ : public te::APlugin {
+ public:
+    explicit _Plugin_name_(ECS::Registry& reg);
+};
+
+extern "C" {
+    std::unique_ptr<_Plugin_name_> get_pfactory(ECS::Registry& reg) {
+        return std::make_unique<_Plugin_name_>(reg);
+    }
+}
+
+```
+**Source**
+```c++
+
+```
 
