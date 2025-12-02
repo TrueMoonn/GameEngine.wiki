@@ -1,6 +1,9 @@
 # Main Example
 
 ```c++
+#include <toml++/toml.hpp>
+
+#include <ECS/Registry.hpp>
 #include <plugin/PluginManager.hpp>
 
 int main(void) {
