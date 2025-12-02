@@ -148,6 +148,8 @@ To register a component you can simply add a new node to the std::unordered_map 
     };
     ...
 ```
+To parse the parameters we use an external library called [**tomlplusplus**](https://marzer.github.io/tomlplusplus/index.html) don't hesitate to check for the documentation to see how to parse toml::table
+
 And for the system this is the same but simpler.
 ```c++
     ...
