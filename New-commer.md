@@ -30,6 +30,8 @@ class APlugin {
 }  // namespace te
 ```
 
+## Create Plugin
+
 When creating a new plugin we simply create a new class, who inherit of this one, and override the constructor to setup our own component or system.
 
 For this we need to create this base files:
