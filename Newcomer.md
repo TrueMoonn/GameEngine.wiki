@@ -107,7 +107,7 @@ Theses functions will be written as follow
 #pragma once
     #include <memory>
 
-    #include <ECS/Registry.hpp>
+    #include <ECS/Registry.hpp>  // our implementation of ECS registry included in our TrueEngine library
     #include "plugin/APlugin.hpp"
 
 
@@ -127,7 +127,7 @@ extern "C" {
 ```
 **Source** *factory.cpp*
 
-Now we create the source file to create our constructor with the necessary to create components or systems
+>Now we create the source file to create our constructor with the necessary to create components or systems
 ```c++
 _Plugin_name_::_Plugin_name_(ECS::Registry& reg) : te::APlugin(reg) {
     ...
@@ -135,7 +135,7 @@ _Plugin_name_::_Plugin_name_(ECS::Registry& reg) : te::APlugin(reg) {
     ...
 }
 ```
-To register a component you can simply add a new node to the std::unordered_map of the APlugin like this.
+>To register a component you can simply add a new node to the std::unordered_map of the APlugin like this.
 ```c++
     ...
     // registrer the component to the registry
@@ -148,9 +148,9 @@ To register a component you can simply add a new node to the std::unordered_map 
     };
     ...
 ```
-To parse the parameters we use an external library called [**tomlplusplus**](https://marzer.github.io/tomlplusplus/index.html) don't hesitate to check for the documentation to see how to parse toml::table
+*To parse the parameters we use an external library called [**tomlplusplus**](https://marzer.github.io/tomlplusplus/index.html) don't hesitate to check for the documentation to see how to parse toml::table*
 
-And for the system this is the same but simpler.
+>And for the system this is the same but simpler.
 ```c++
     ...
     _systems[_system_01_name_] = [](ECS::Registry& reg) {
