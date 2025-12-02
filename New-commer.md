@@ -79,12 +79,12 @@ add_library(plugins::<plugin_name> ALIAS ${PROJECT_NAME})
 target_include_directories(${PROJECT_NAME}
     PUBLIC
         ${PROJECT_SOURCE_DIR}/include
-        ${TE_HDR_DIR}  // path to the header folder of the engine library
+        ${TE_HDR_DIR}  ## path to the header folder of the engine library
 )
 
 target_link_libraries(${PROJECT_NAME}
     PUBLIC
-        TrueEngine  // link the engine library
+        TrueEngine  ## link the engine library
 )
 ```
 *Same as the architecture, this way of coding is not mandatory but this is a simple example of what is needed.*
