@@ -29,3 +29,29 @@ class APlugin {
 		
 }  // namespace te
 ```
+
+When creating a new plugin we simply create a new class, who inherit of this one, and override the constructor to setup our own component or system.
+
+For this we need to create this base files:
+```text
+<plugin_name>
+├── CMakeLists.txt
+├── include
+│   ├── <plugin_name>
+│   │   ├── components
+│   │   │   ├── <component_01>.hpp
+│   │   │   └── ...
+│   │   ├── factory.hpp
+│   │   └── systems
+│   │       ├── <system_01>.hpp
+│   │       └── ...
+│   └── <Plugin_name>.hpp
+└── src
+    ├── components
+		│   ├── <component_01>.cpp
+    │   └── ...
+    ├── factory.cpp
+    └── systems
+        ├── <system_01>.cpp
+        └── ...
+```
