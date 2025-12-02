@@ -63,9 +63,9 @@ For this we need to create this base files:
 
 A component is simply a data container, you can see it as a Class, a Struct or any type of data storer you want (even just an integer).
 
-This component need to be written in a header file directly in your plugin folder *see above <component_01>.hpp*.
+This component need to be written in a header file directly in your plugin folder *see above* `<component_01>.hpp`.
 
-Then, if needed, create a cpp file for raw code. *see above <component_01>.cpp* 
+Then, if needed, create a cpp file for raw code. *see above* `<component_01>.cpp`
 
 ### Create System
 
