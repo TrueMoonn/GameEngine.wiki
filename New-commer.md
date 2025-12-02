@@ -94,7 +94,7 @@ It is necessary to link our library (TrueEngine) when you compile your programme
 The mandatory implementations are as follow:
 
 ### Inherant class of APlugin *with overwrite constructer*
-**Header**
+**Header** *factory.hpp*
 ```c++
 #pragma once
     #include <memory>
@@ -115,8 +115,13 @@ extern "C" {
 }
 
 ```
-**Source**
+**Source** *factory.cpp*
 ```c++
-
+_Plugin_name_::_Plugin_name_(ECS::Registry& reg) : te::APlugin(reg) {
+    reg.registerComponent<_Composant_01_>();
+    _components[_composant_01_name_] = [](ECS::Registry& reg, const ECS::Entity& e,
+        const toml::table& params) {};
+    _systems[_system_01_name_] = [](ECS::Registry& reg) {};
+}
 ```
 
