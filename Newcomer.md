@@ -63,7 +63,7 @@ For this we need to create this base files:
 
 A component is simply a data container, you can see it as a Class, a Struct or any type of data storer you want (even just an integer).
 
-This component need to be written in a header file directly in your plugin folder *see above* `<component_01>.hpp`.
+This component need to be written in a header file directly in your plugin folder. *see above* `<component_01>.hpp`.
 
 Then, if needed, create a cpp file for raw code. *see above* `<component_01>.cpp`
 
@@ -72,6 +72,10 @@ Then, if needed, create a cpp file for raw code. *see above* `<component_01>.cpp
 A system is a function that will interact with component to create life in your game.
 
 The prototype is as follow `void (*)(ECS::Registry&)` as ECS::Registry is our implementation of the ECS Registry and is necessary to interact with components
+
+Same as the component the prototype need to be written directly in your plugin folder. *see above* `<system_01>.hpp`
+
+And then create a cpp file for the function code. *see above* `<system_01>.cpp`
 
 ### CMakeLists.txt
 Here is the template we use when we compile our dynamic library.
