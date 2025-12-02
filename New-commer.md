@@ -136,10 +136,13 @@ _Plugin_name_::_Plugin_name_(ECS::Registry& reg) : te::APlugin(reg) {
 To register a component you can simply add a new node to the std::unordered_map of the APlugin like this.
 ```c++
     ...
+    // registrer the component to the registry
     reg.registerComponent<_Composant_01_>();
+
+    // create a lambda that create the component at the wanted entity index
     _components[_composant_01_name_] = [](ECS::Registry& reg, const ECS::Entity& e, const toml::table& params) {
-        // parse parameter and create our component directly to the ECS registry
-        reg.addComponent(e, _Component_01_(...))
+        // parse parameter
+        reg.addComponent(e, _Component_01_(...))  // create our component directly to the ECS registry
     };
     ...
 ```
