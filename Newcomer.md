@@ -194,6 +194,8 @@ Your project should look like that:
     ├── main.cpp
     └── ...
 ```
+
+### Raw use
 Then in the main, to use the plugin you will need to use the `te::PluginManager` and the `ECS::Registry`
 ```c++
 #include <plugin/PluginManager.hpp>
@@ -217,3 +219,7 @@ int main(void)
     ...
 }
 ```
+
+### MapLoader
+
+> comming soon
