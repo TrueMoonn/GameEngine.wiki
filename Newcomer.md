@@ -11,7 +11,8 @@ int main(void) {
     te::PluginManager::loadPlugins(reg);
    
     // load what we need
-    te::PluginManager::loadComponent("component_name", 0);
+    toml::table params = toml::load_file("path/to/file.toml");
+    te::PluginManager::loadComponent("component_name", 0, params);
     te::PluginManager::loadSystem("system_name");
 
     // main loop of the game
