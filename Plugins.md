@@ -64,14 +64,14 @@ sfml::Window();
 
 Follow player is a system that take set the sf::View of the window to the player actual position
 > **Dependencies**
->> interaction - *player*
->> physic - *position2*
+>* interaction - *player*
+>* physic - *position2*
 
 * **"draw"**
 
 Draw every entities that has a sprite, a drawable and a position2 component to a window.
 > **Dependencies**
->> physic - *position2*
+>* physic - *position2*
 
 * **"display"**
 
