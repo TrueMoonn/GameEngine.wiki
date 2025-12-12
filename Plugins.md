@@ -36,13 +36,19 @@ sfml::Drawable();
 A sf::Sprite base class that contain every information to display a texture on the screen.
 > Creation in toml
 ```toml
-
+[sprite]
+    path = "path/to/image"    # will be used for the texture
+    size = [0.f, 0.f]         # two floating value to set the size to get in the texture
+    scale = [0.f, 0.f]        # [OPTIONAL] two floating value to set the choosed size of the sprite
 ```
 > Constructors
 ```c++
+sfml::Sprite(sf::Texture&& text, const sf::Vector2f& scale = {1.f, 1.f});
+sfml::Sprite(sf::Texture&& text, const sf::Vector2i& size, const sf::Vector2f& scale = {1.f, 1.f});
 ```
 
 * **"window"**
+A sf::RenderWindow base class that create a window
 
 ### Systems
 
