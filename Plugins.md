@@ -37,9 +37,9 @@ A sf::Sprite base class that contain every information to display a texture on t
 > Creation in toml
 ```toml
 [sprite]
-    path = "path/to/image"    # will be used for the texture
-    size = [0, 0]             # two values, size x and y to select in the texture in pixels
-    scale = [0, 0]            # [OPTIONAL] two values, the actual size wanted in the window in pixels
+path = "path/to/image"    # will be used for the texture
+size = [0, 0]             # two values, size x and y to select in the texture in pixels
+scale = [0, 0]            # [OPTIONAL] two values, the actual size wanted in the window in pixels
 ```
 > Constructors
 ```c++
@@ -81,6 +81,66 @@ Display the window and clear it after
 ## Physic
 
 ### Components
+
+* **"position2"**
+
+Component that store the 2d position of the entity.
+> Creation in toml
+```toml
+position2 = true    # for a future definition
+```
+```toml
+[position2]
+x = 0
+y = 0
+```
+> Constructors
+```c++
+physic::Position2(float x, float y);
+```
+
+* **"velocity2"**
+
+Component that store the 2d velocity of the entity.
+> Creation in toml
+```toml
+[velocity]
+x = 0
+y = 0
+```
+> Constructors
+```c++
+physic::Velocity2(float x, float y);
+```
+
+* **"movable"**
+
+Just a component used as a boolean to check if the entity is movable by other objects.
+> Creation in toml
+```toml
+movable = true
+```
+> Constructors
+```c++
+sfml::Movable();
+```
+
+* **"hitbox"**
+
+Component that store size and position of an hitbox.
+> Creation in toml
+```toml
+[hitbox]
+left = 0
+top = 0
+width = 0
+height = 0
+```
+> Constructors
+```c++
+physic::Hitbox(const mat::Vector2f& position, const mat::Vector2f& size);
+physic::Hitbox(float left, float top, float width, float height);
+```
 
 ### Systems
 
