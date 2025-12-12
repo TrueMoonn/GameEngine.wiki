@@ -158,13 +158,75 @@ Check if the entity hitbox does not collide with another hitbox and move the ent
 
 ### Components
 
-### Systems
+* **"player"**
+
+Just a component used as a boolean to check if the entity can be interacted by the player.
+> Creation in toml
+```toml
+player = true
+```
+> Constructors
+```c++
+interaction::Player();
+```
 
 ## Entity spec
 
 ### Components
 
+* **"health"**
+
+Component that count entity health points.
+> Creation in toml
+```toml
+[health]
+amout = 0
+delay = 0 | 0.0
+```
+> Constructors
+```c++
+eSpec::Health(const std::int64_t &amount, float delay);
+eSpec::Health(const std::int64_t &amount, size_t delay);
+```
+
+* **"damage"**
+
+Component that is the entity damages point to deal.
+> Creation in toml
+```toml
+[damage]
+amout = 0
+```
+> Constructors
+```c++
+eSpec::Damage(const std::int64_t &);
+```
+
+* **"team"**
+
+Component that store a string as a team name for the entity.
+> Creation in toml
+```toml
+[team]
+name = "team_name"
+```
+> Constructors
+```c++
+eSpec::Team(const std::string &teamName);
+```
+
 ### Systems
+
+* **"deal_damage"**
+
+Lower health point when a entity with damage collide.
+> **Dependencies**
+>* physic - *hitbox - position2*
+
+* **"kill_entity"**
+
+Lower health point when a entity with damage collide.
+> **Dependencies**
 
 ## Display
 
