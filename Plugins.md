@@ -20,9 +20,27 @@ TrueEngine provide default plugins for you to use. As now you can use:
 ### Components
 
 * **"drawable"**
+
 Just a component used as a boolean to check if the entity is drawable or not.
+> Creation in toml
+```toml
+drawable = true
+```
+> Constructors
+```c++
+sfml::Drawable();
+```
 
 * **"sprite"**
+
+A sf::Sprite base class that contain every information to display a texture on the screen.
+> Creation in toml
+```toml
+
+```
+> Constructors
+```c++
+```
 
 * **"window"**
 
