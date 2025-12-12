@@ -63,20 +63,20 @@ sfml::Window();
 * **"follow_player"**
 
 Follow player is a system that take set the sf::View of the window to the player actual position
-> Dependencies
-* interaction - *player*
-* physic - *position2*
+> **Dependencies**
+>> interaction - *player*
+>> physic - *position2*
 
 * **"draw"**
 
 Draw every entities that has a sprite, a drawable and a position2 component to a window.
-> Dependencies
-* physic - *position2*
+> **Dependencies**
+>> physic - *position2*
 
 * **"display"**
 
 Display the window and clear it after
-> Dependencies
+> **Dependencies**
 
 ## Physic
 
