@@ -38,8 +38,8 @@ A sf::Sprite base class that contain every information to display a texture on t
 ```toml
 [sprite]
     path = "path/to/image"    # will be used for the texture
-    size = [0.f, 0.f]         # two floating value to set the size to get in the texture
-    scale = [0.f, 0.f]        # [OPTIONAL] two floating value to set the choosed size of the sprite
+    size = [0, 0]             # two values, size x and y to select in the texture in pixels
+    scale = [0, 0]            # [OPTIONAL] two values, the actual size wanted in the window in pixels
 ```
 > Constructors
 ```c++
@@ -49,6 +49,14 @@ sfml::Sprite(sf::Texture&& text, const sf::Vector2i& size, const sf::Vector2f& s
 
 * **"window"**
 A sf::RenderWindow base class that create a window
+> Creation in toml
+```toml
+window = true
+```
+> Constructors
+```c++
+sfml::Window();
+```
 
 ### Systems
 
