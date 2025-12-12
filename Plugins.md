@@ -144,6 +144,16 @@ physic::Hitbox(float left, float top, float width, float height);
 
 ### Systems
 
+* **"movement2"**
+
+Add the position2 and velocity2 of the entity to update the position2.
+> **Dependencies**
+
+* **"bound_hitbox"**
+
+Check if the entity hitbox does not collide with another hitbox and move the entity position2 otherwise.
+> **Dependencies**
+
 ## Interaction
 
 ### Components
