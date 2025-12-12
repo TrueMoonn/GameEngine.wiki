@@ -9,11 +9,11 @@ If you want to create a plugin you can see this page [here](https://github.com/T
 # Default plugins
 
 TrueEngine provide default plugins for you to use. As now you can use:
-* **sfml** - *Wich is a graphic library plugin*
-* **physic** - *A 2d physic management*
-* **interaction** - *Manage player interactions*
-* **entity spec** - *Characteristics for entities*
-* **display** - *Display specialities*
+* [**sfml**](https://github.com/TrueMoonn/TrueEngine/wiki/Plugins#sfml) - *Wich is a graphic library plugin*
+* [**physic**](https://github.com/TrueMoonn/TrueEngine/wiki/Plugins#physic) - *A 2d physic management*
+* [**interaction**](https://github.com/TrueMoonn/TrueEngine/wiki/Plugins#interaction) - *Manage player interactions*
+* [**entity spec**](https://github.com/TrueMoonn/TrueEngine/wiki/Plugins#entity-spec) - *Characteristics for entities*
+* [**display**](https://github.com/TrueMoonn/TrueEngine/wiki/Plugins#display) - *Display specialities*
 
 ## Sfml
 
