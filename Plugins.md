@@ -225,7 +225,7 @@ Lower health point when a entity with damage collide.
 
 * **"kill_entity"**
 
-Lower health point when a entity with damage collide.
+When health points are lower or equal to zero it kill the entity.
 > **Dependencies**
 
 ## Display
