@@ -39,23 +39,30 @@ A sf::Sprite base class that contain every information to display a texture on t
 [sprite]
 path = "path/to/image"    # will be used for the texture
 size = [0, 0]             # two values, size x and y to select in the texture in pixels
+layer = 0                 # the layer of the sprite, strictly superior or equal to 0
 scale = [0, 0]            # [OPTIONAL] two values, the actual size wanted in the window in pixels
 ```
 > Constructors
 ```c++
-sfml::Sprite(sf::Texture&& text, const sf::Vector2f& scale = {1.f, 1.f});
-sfml::Sprite(sf::Texture&& text, const sf::Vector2i& size, const sf::Vector2f& scale = {1.f, 1.f});
+sfml::Sprite(sf::Texture& texture, std::size_t layer, const sf::Vector2f& scale = {1.f, 1.f});
+sfml::Sprite(sf::Texture& texture, std::size_t layer, const sf::Vector2i& size, const sf::Vector2f& scale = {1.f, 1.f});
 ```
 
 * **"window"**
 A sf::RenderWindow base class that create a window
 > Creation in toml
 ```toml
-window = true
+window = true      # create with default parameters
+```
+```toml
+[window]
+name = "name of window"
+size = [0, 0]
+framerate = 60
 ```
 > Constructors
 ```c++
-sfml::Window();
+Window(const std::string& name = "TE-Game", const mat::Vector2u& size = {1280, 720}, std::size_t framerate = 60);
 ```
 
 ### Systems
