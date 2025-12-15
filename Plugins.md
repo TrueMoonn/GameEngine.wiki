@@ -85,6 +85,12 @@ Draw every entities that has a sprite, a drawable and a position2 component to a
 Display the window and clear it after
 > **Dependencies**
 
+* **"parallax_sys"**
+
+Display parallax sprites based on parallax component informations.
+> **Dependencies**
+>* display - *parallax*
+
 ## Physic
 
 ### Components
@@ -238,6 +244,20 @@ When health points are lower or equal to zero it kill the entity.
 ## Display
 
 ### Components
+
+* **"parallax"**
+
+Component that store the number of duplication and where the sprite shall begin and where it shall end.
+> Creation in toml
+```toml
+[parallax]
+iteration = 0
+reset = [0, 0]
+```
+> Constructors
+```c++
+eSpec::Parallax(std::size_t nb_iterations, const mat::Vector2i& reset);
+```
 
 ### Systems
 
